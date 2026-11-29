@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>API Interactive Lab</title>
+<style>
+:root{--ink:#1b2934;--muted:#5f6b74;--line:#dfe7e9;--cream:#f8faf9;--card:#fff;--orange:#af531f;--orange-lite:#fff2e7;--navy:#133746;--teal:#16766b;--teal-lite:#e9f6f2;--red:#aa4336;--shadow:0 8px 28px rgba(22,45,52,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--cream);font-size:15px;line-height:1.58}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}a{color:#145d7a}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d98646;outline-offset:3px}h1,h2,h3,p{margin-top:0}[tabindex="-1"]:focus{outline:none}h1{font-weight:700;font-size:clamp(1.75rem,2.8vw,2.65rem);letter-spacing:-.045em;line-height:1.12;margin:8px 0 12px}h2{font-weight:700;font-size:clamp(1.45rem,2.2vw,2rem);letter-spacing:-.035em;line-height:1.2;margin:0 0 12px}h3{font-weight:700;font-size:1.09rem;letter-spacing:-.015em;margin:0 0 10px}p{margin-bottom:15px}.topbar{background:var(--navy);color:#fff}.top-inner{max-width:1320px;margin:auto;padding:14px 27px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-size:.79rem;letter-spacing:.115em;text-transform:uppercase;font-weight:700}.brand-symbol{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#e9a36f;color:#153845;letter-spacing:-.1em;font-size:1.1rem}.top-info{color:#c4d6da;font-size:.82rem}.shell{max-width:1320px;margin:0 auto;padding:28px 27px 48px;display:grid;grid-template-columns:248px minmax(0,1fr);gap:27px}.sidebar{position:sticky;top:23px;align-self:start}.side-panel{border:1px solid var(--line);background:white;border-radius:16px;padding:18px;box-shadow:var(--shadow)}.eyebrow{color:var(--orange);font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.13em}.sidebar .eyebrow{margin:0 0 12px}.nav-list{display:grid;gap:5px}.nav-step{border:0;background:transparent;border-radius:10px;padding:11px 10px;display:flex;align-items:center;gap:11px;text-align:left;color:#536570;font-weight:600;font-size:.87rem;width:100%}.nav-step:hover{background:#f1f6f6}.nav-step.active{color:var(--navy);background:#eaf2f1}.nav-n{flex:0 0 29px;height:29px;border:1px solid #d8e4e3;border-radius:9px;display:grid;place-items:center;background:#fff;color:#76858d;font-size:.75rem;font-weight:700}.nav-step.active .nav-n{color:var(--teal);border-color:#a3cac1}.nav-step.complete .nav-n{background:var(--teal);border-color:var(--teal);color:white}.side-progress{margin-top:21px;border-top:1px solid var(--line);padding-top:17px}.progress-row{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;margin-bottom:10px}.track{background:#e5eeed;height:7px;border-radius:30px;overflow:hidden}.fill{width:0;height:100%;background:var(--teal);transition:width .3s}.privacy-note{font-size:.79rem;color:var(--muted);margin-top:18px;line-height:1.5}.privacy-note strong{color:#34484d}.main{min-width:0}.page{display:none;animation:enter .16s ease}.page.active{display:block}@keyframes enter{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}.hero{border:1px solid #e3e7e5;border-radius:18px;background:linear-gradient(130deg,#fff 0%,#fff9f3 100%);padding:29px 33px;margin-bottom:22px;overflow:hidden}.hero-sub{max-width:760px;color:var(--muted);font-size:1rem;margin:0}.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}.pill{border:1px solid #e2dacc;border-radius:20px;background:#fff;padding:5px 11px;font-size:.74rem;font-weight:700;color:#805337}.content{display:grid;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:25px 28px;min-width:0;box-shadow:var(--shadow)}.panel.soft{background:#f3f8f6}.panel.warm{background:#fffaf5}.panel p:last-child{margin-bottom:0}.kicker{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.74rem}.kicker-n{height:25px;min-width:25px;border-radius:50%;background:#fce9d9;display:grid;place-items:center}.lead{font-size:1.04rem;color:#53616a;max-width:850px}.goal{border-left:4px solid var(--teal);padding:12px 15px;background:#eef8f4;border-radius:0 9px 9px 0;margin-top:16px}.goal strong{color:#185b54}.flow-graphic{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:center;gap:7px;margin:18px 0}.flow-box{padding:18px 13px;border-radius:13px;text-align:center;min-height:113px;border:1px solid #cbdfe0;background:#f9fdfc}.flow-box strong{display:block;color:var(--navy)}.flow-box small{display:block;color:var(--muted);margin-top:4px;line-height:1.45}.flow-arrow{text-align:center;color:var(--orange);font-size:25px;font-weight:700}.mini-label{text-transform:uppercase;letter-spacing:.1em;color:#809098;font-size:.72rem;font-weight:700;margin:0 0 6px}.step-head{display:flex;align-items:flex-start;justify-content:space-between;gap:17px;margin-bottom:8px}.step-icon{width:49px;height:49px;flex:0 0 49px;border-radius:14px;background:var(--orange-lite);display:grid;place-items:center;color:var(--orange);font-weight:700;font-size:1.25rem}.callout{padding:14px 17px;border:1px solid #d6e8e2;border-radius:11px;background:#f0f8f5;color:#31584e;margin:14px 0}.callout.warning{background:#fff9ec;border-color:#f2dfb8;color:#77542a}.callout.error{background:#fff3f1;border-color:#efd4cf;color:#8a3b30}.callout.small{font-size:.86rem}.callout a{color:inherit;font-weight:700}.action-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:17px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid transparent;font-weight:700;font-size:.87rem;min-height:43px;text-decoration:none;transition:background .14s}.btn.primary{background:var(--navy);color:white}.btn.primary:hover{background:#225468}.btn.needs-load{animation:loadAttention .9s ease-in-out infinite;background:#f05a00;color:#fff;border-color:#f05a00;box-shadow:0 0 0 0 rgba(240,90,0,.72)}@keyframes loadAttention{0%,100%{background:#f05a00;color:#fff;box-shadow:0 0 0 0 rgba(240,90,0,.72);filter:brightness(1)}50%{background:#ffd21f;color:#172e3b;box-shadow:0 0 0 8px rgba(240,90,0,.42);filter:brightness(1.06)}}@media(prefers-reduced-motion:reduce){.btn.needs-load{animation:none;background:#ffd21f;color:#172e3b;border-color:#d97706;outline:3px solid #f05a00;outline-offset:3px;box-shadow:0 0 0 5px rgba(240,90,0,.28)}}.btn.secondary{background:white;border-color:#cbdcde;color:#234d59}.btn.secondary:hover{background:#f1f8f7}.btn.orange{background:var(--orange);color:white}.btn.orange:hover{background:#8b4219}.btn.ghost{background:transparent;color:#405e68;border-color:transparent}.btn.ghost:hover{background:#f0f5f4}.btn.small{padding:7px 11px;font-size:.79rem;min-height:33px}.btn.full{width:100%}.field{margin:0 0 16px}.field label{display:block;font-weight:700;color:#354a54;font-size:.88rem;margin:0 0 7px}.field small{display:block;color:var(--muted);font-size:.78rem;margin:5px 0 0}.control{border:1px solid #cad7da;background:white;border-radius:10px;min-height:45px;padding:10px 13px;width:100%;color:var(--ink)}.control:focus{border-color:#9aaeb5}.two-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.three-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.field.with-button .field-wrap{display:flex;gap:7px}.field.with-button .field-wrap .control{flex:1;min-width:0}.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}.code-box{background:#172e3b;color:#edf4f6;border-radius:12px;padding:17px;overflow:auto;font-size:.82rem;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;margin:11px 0}.code-box .host{color:#addfd5}.code-box .endpt{color:#ffcea6}.code-box .qp{color:#b6d5ff}.legend{display:flex;flex-wrap:wrap;gap:15px;color:#6a7b82;font-size:.76rem;margin:9px 0 0}.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;vertical-align:middle;margin-right:5px}.legend .l-host:before{background:#409e88}.legend .l-end:before{background:#d98646}.legend .l-query:before{background:#5a90c7}.param-table{width:100%;border-collapse:collapse;margin-top:9px;font-size:.88rem}.param-table td,.param-table th{padding:9px 12px;border-bottom:1px solid #e9efef;vertical-align:top;text-align:left}.param-table th{color:#546a71;background:#f5f8f7;font-size:.77rem;text-transform:uppercase;letter-spacing:.03em}.param-table code{color:#b35728;font-size:.84rem}.param-table tr:last-child td{border-bottom:0}.status{font-size:.81rem;color:var(--teal);font-weight:600;margin-top:10px;min-height:1.1em}.api-next-hint{margin:13px 0 4px;padding:12px 15px;border:1px solid #b8d4e8;border-left:5px solid #23658a;border-radius:9px;background:#edf5fb;color:#173f58;font-size:.9rem;line-height:1.5}.stacked-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.status-chip{display:inline-flex;gap:7px;align-items:center;border:1px solid #d9e4e3;background:#f6faf9;border-radius:30px;padding:7px 11px;color:#4c6870;font-size:.79rem;font-weight:700}.status-chip.ok{background:#e8f7ee;color:#23614f;border-color:#c9e6d5}.status-chip.bad{background:#fff1ed;color:#a33f31;border-color:#eac9bf}.status-dot{width:8px;height:8px;border-radius:50%;background:#9eafb1}.ok .status-dot{background:#2b9567}.bad .status-dot{background:#c46b55}.response-area{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.78rem;line-height:1.6;background:#112c38;color:#eff5f5;border:1px solid #284653;border-radius:11px;padding:16px;min-height:160px;max-height:390px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.response-area.empty{color:#b3c3c8}.response-grid{display:grid;grid-template-columns:180px 1fr;gap:15px;margin:15px 0}.response-meta{border:1px solid var(--line);background:#f9fbfa;padding:14px;border-radius:11px;font-size:.84rem}.response-meta b{display:block;font-size:1.15rem;color:var(--navy);margin-top:5px}.response-meta code{display:block;overflow-wrap:anywhere;font-size:.76rem;color:#42646c}.data-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}.metric{padding:13px;border:1px solid #dae5e4;border-radius:11px;background:#f8fbfa;min-width:0}.metric strong{font-size:1.17rem;display:block;color:var(--navy);overflow-wrap:anywhere}.metric span{font-size:.77rem;color:var(--muted)}.hint{color:var(--muted);font-size:.84rem}.question{padding:20px 0;border-bottom:1px solid #e7eded}.question:first-child{padding-top:0}.question:last-child{border-bottom:0;padding-bottom:0}.q-title{display:flex;gap:11px;align-items:flex-start;font-weight:700;color:#2a424c;margin:0 0 6px}.q-num{height:25px;min-width:25px;border-radius:7px;background:#edf3f2;display:grid;place-items:center;color:#47726e;font-size:.79rem}.q-help{font-size:.85rem;color:#697982;margin:0 0 10px;padding-left:36px}.q-field{margin-left:36px}.q-field textarea{min-height:80px;resize:vertical}.feedback{font-size:.83rem;min-height:1.35em;margin:7px 0 0;color:#57737b}.feedback.good{color:#21715b}.feedback.wrong{color:#aa4d3c}.search-results{margin:12px 0 0;padding:0;list-style:none;max-height:220px;overflow:auto;display:grid;gap:4px}.search-results li{padding:8px 10px;background:#f4f8f7;border:1px solid #e4ecea;border-radius:7px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;overflow-wrap:anywhere}.search-results li em{font-style:normal;color:#99602e;font-weight:700}.review-list{display:grid;gap:10px}.review-item{display:grid;grid-template-columns:135px minmax(0,1fr);border-bottom:1px solid #edf0ef;padding-bottom:10px;gap:12px}.review-item:last-child{border:0;padding-bottom:0}.review-item b{color:#49646a;font-size:.84rem}.review-item span{color:#203f49;font-size:.85rem;overflow-wrap:anywhere}.footer-nav{margin-top:23px;padding-top:19px;border-top:1px solid #e7edeb;display:flex;justify-content:space-between;align-items:center;gap:12px}.footer-nav .page-pos{font-size:.75rem;color:#819095;font-weight:760;text-transform:uppercase;letter-spacing:.06em}.small-print{font-size:.77rem;color:#75858c}.hidden{display:none!important}.for-print{display:none}.separator{border:0;border-top:1px solid #e3ebea;margin:18px 0}.bullets{padding-left:20px;margin:11px 0}.bullets li{margin:8px 0}.file-input{max-width:100%;font-size:.83rem}.section-top{margin-bottom:18px}.transcript{display:grid;gap:12px}.transcript code{background:#eef3f2;border-radius:5px;padding:2px 5px;color:#9a5128}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:920px){.shell{grid-template-columns:minmax(0,1fr);gap:17px;padding:18px 16px 32px}.sidebar{position:static;min-width:0}.side-panel{padding:12px;min-width:0;max-width:100%}.nav-list{display:flex;overflow:auto;max-width:100%;min-width:0;gap:4px;scrollbar-width:thin}.nav-step{min-width:max-content;padding:8px}.nav-step .nav-label{font-size:.8rem}.side-progress{margin:10px 5px 0;padding-top:10px}.privacy-note{display:none}.panel{padding:21px}.hero{padding:23px}.top-inner{padding:12px 16px}}
+@media(max-width:600px){.top-info{display:none}.step-icon{display:none}.hero{padding:21px}.flow-graphic{grid-template-columns:1fr;gap:5px}.flow-box{min-height:auto;padding:12px}.flow-arrow{transform:rotate(90deg)}.two-fields,.three-fields,.response-grid,.data-summary{grid-template-columns:1fr}.param-table{font-size:.79rem}.param-table td,.param-table th{padding:8px 7px}.q-field{margin-left:0}.footer-nav .page-pos{display:none}.review-item{grid-template-columns:1fr;gap:2px}.panel{padding:18px}.btn{font-size:.81rem}}
+@media print{body{background:white;color:black}.topbar,.sidebar,.hero,.footer-nav,.no-print,.screen-only{display:none!important}.shell{display:block;max-width:none;padding:0}.main{width:100%}.page{display:none!important}.page[data-page="5"]{display:block!important}.page[data-page="5"] .panel{display:none!important}.page[data-page="5"] .print-summary{display:block!important;border:0;box-shadow:none;padding:0}.for-print{display:block}.print-summary{font-size:12pt}.print-summary h2{font-size:18pt}.review-item{break-inside:avoid}.small-print{display:block}.status{display:none}}
+
+/* Mission 5: interactive JSON explorer */
+.json-required{display:inline-block;vertical-align:middle;margin-left:8px;border:1px solid #d8e6de;border-radius:20px;padding:1px 9px;background:#f0f8f3;color:#286550;font-size:.7rem;font-weight:700;letter-spacing:.02em}
+.json-explorer{margin:22px 0 24px;padding:20px;border:1px solid #d7e3e2;border-radius:15px;background:linear-gradient(160deg,#f8fcfb 0%,#fff 53%)}
+.json-explorer h3{margin:0 0 5px;font-size:1.13rem;color:var(--navy)}
+.json-explorer-intro{font-size:.86rem;color:#526a70;margin:0 0 16px}
+.json-view-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+.json-view-button{border:1px solid #d1dfe0;color:#52666e;background:white;border-radius:9px;padding:7px 12px;font-size:.8rem;font-weight:700;min-height:37px}
+.json-view-button[aria-pressed="true"]{color:#fff;background:#174657;border-color:#174657}
+.json-filter-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end;margin-bottom:13px}
+.json-filter-row .field{margin:0}.json-filter-row .btn{white-space:nowrap}
+.json-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.json-filter-chip{border:1px solid #d2e1e2;background:#fff;border-radius:18px;padding:6px 12px;color:#526971;font-size:.78rem;font-weight:700;min-height:33px}
+.json-filter-chip[aria-pressed="true"]{border-color:#27776c;color:#115a52;background:#e3f3ee}
+.json-legend{display:flex;gap:11px 19px;flex-wrap:wrap;margin-bottom:13px;font-size:.76rem;font-weight:700;color:#4e6068}
+.json-legend span{display:inline-flex;gap:5px;align-items:center}.json-legend i{display:inline-block;width:11px;height:11px;border-radius:3px}
+.json-legend .json-key i{background:#7656a1}.json-legend .json-string i{background:#087354}.json-legend .json-number i{background:#0b609e}.json-legend .json-bool i{background:#a35d18}.json-legend .json-structure i{background:#82919b}
+.json-frame{border:1px solid #d7e3e4;border-radius:12px;overflow:hidden;background:white}
+.json-frame-head{padding:10px 13px;background:#f4f8f9;border-bottom:1px solid #e0e9e9;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.json-frame-head .hint{margin:0;font-size:.77rem}.json-frame-actions{display:flex;gap:5px}
+.json-tree{padding:12px 9px 14px;max-height:540px;overflow:auto;min-height:155px;font-size:.8rem;line-height:1.5}
+.json-branch{margin-left:0;min-width:0}.json-branch > summary{padding:5px 7px;cursor:pointer;display:list-item;border-radius:7px;overflow-wrap:anywhere;list-style-position:inside}
+.json-branch > summary:hover{background:#f2f8f8}.json-branch > summary::marker{color:#77939a}
+.json-children{padding-left:16px;margin:0 0 0 7px;border-left:1px solid #e2ebec}
+.json-leaf{padding:0;margin:0;min-width:0}.json-node-pick{display:block;text-align:left;width:100%;background:none;border:0;border-radius:7px;padding:5px 7px;color:inherit;overflow-wrap:anywhere}
+.json-node-pick:hover,.json-node-pick:focus-visible{background:#eef7f5}
+.json-node-selected{background:#e8f3ef!important;box-shadow:inset 3px 0 #238273}
+.json-key-name{color:#7651a1;font-weight:700}.json-value-string{color:#087354}.json-value-number{color:#095b96}.json-value-boolean{color:#995715;font-weight:700}.json-value-null{color:#64717a;font-style:italic}
+.json-brace{color:#677a81}.json-structure-info{color:#73868d;font-size:.73rem;margin-left:5px}.json-kind{font-family:Arial,Helvetica,sans-serif;font-size:.69rem;color:#71848c;margin-left:7px}
+.json-matched{background:#fff3d9!important;box-shadow:inset 3px 0 #d08d35}.json-matched .json-key-name{color:#6d3990}
+.json-raw{margin:0;padding:17px 18px;max-height:540px;overflow:auto;line-height:1.72;font-size:.79rem;color:#394d54;white-space:pre;tab-size:2}
+.json-raw .tok-key{color:#7549a2;font-weight:700}.json-raw .tok-string{color:#087354}.json-raw .tok-number{color:#095b96}.json-raw .tok-boolean{color:#995715;font-weight:700}.json-raw .tok-null{color:#6c7882;font-style:italic}.json-raw .tok-punct{color:#697c83}
+.json-empty{padding:25px 16px;text-align:center;color:#667980}
+.json-node-detail{margin-top:13px;padding:13px 14px;background:#f2f7f7;border:1px solid #dae6e5;border-radius:11px;font-size:.83rem}
+.json-node-detail strong{color:#254a56}.json-node-detail .detail-path{display:block;overflow-wrap:anywhere;margin-top:5px;color:#67458d;font-weight:700;font-size:.78rem}
+.json-node-detail .detail-row{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin:7px 0 0}.json-node-detail .detail-type{border:1px solid #d6e3e4;border-radius:6px;background:#fff;padding:2px 7px;font-weight:700}
+.json-node-detail .detail-value{overflow-wrap:anywhere;min-width:0}.json-node-detail p{margin:8px 0 0;color:#566d74;font-size:.79rem}
+.json-index-title{margin-top:23px;margin-bottom:10px;font-size:.97rem;font-weight:700;color:#355560}.json-index-title small{font-weight:500;color:#6b7d83;font-size:.79rem}
+@media(max-width:600px){.json-explorer{padding:13px;margin:16px 0}.json-filter-row{grid-template-columns:1fr}.json-view-controls{gap:5px}.json-tree{padding:10px 4px;font-size:.75rem}.json-children{padding-left:9px;margin-left:5px}.json-raw{font-size:.73rem}.json-frame-head .hint{width:100%}}
+@media print{.json-explorer{display:none!important}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="top-inner"><div class="brand"><span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span> Digital Infrastructure Lab</div><div class="top-info">API Interactive Lab</div></div></header>
+<div class="shell">
+<aside class="sidebar" aria-label="Exercise navigation"><div class="side-panel">
+<p class="eyebrow">Your missions</p>
+<nav class="nav-list" aria-label="Pages">
+<button type="button" class="nav-step active" data-go="0"><span class="nav-n">01</span><span class="nav-label">Understand APIs</span></button>
+<button type="button" class="nav-step" data-go="1"><span class="nav-n">02</span><span class="nav-label">Get access</span></button>
+<button type="button" class="nav-step" data-go="2"><span class="nav-n">03</span><span class="nav-label">Build a request</span></button>
+<button type="button" class="nav-step" data-go="3"><span class="nav-n">04</span><span class="nav-label">Execute the call</span></button>
+<button type="button" class="nav-step" data-go="4"><span class="nav-n">05</span><span class="nav-label">Investigate JSON</span></button>
+<button type="button" class="nav-step" data-go="5"><span class="nav-n">06</span><span class="nav-label">Finish &amp; review</span></button>
+</nav>
+<div class="side-progress"><div class="progress-row"><span>Pages visited</span><span id="progress-text">0 of 6</span></div><div class="track" role="progressbar" aria-label="Pages visited" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-track"><div class="fill" id="progress-fill"></div></div></div>
+<p class="privacy-note"><strong>Privacy:</strong> Your API key stays in this page's memory and is sent only when you initiate a request to WeatherAPI. It is never saved in a file or included in your study notes.</p>
+</div></aside>
+<main class="main" id="main">
+<!-- PAGE 1 -->
+<section class="page active" data-page="0" aria-labelledby="title-0">
+<div class="hero"><div class="eyebrow">Hands-on lab · 01 / 06</div><h1 id="title-0">Make a real API call.</h1><p class="hero-sub">Find out how one business can request and use data supplied by another—by working with a commercial weather service.</p><div class="hero-tags"><span class="pill">Real commercial API</span><span class="pill">Forecast + air quality</span><span class="pill">JSON response</span></div></div>
+<div class="content">
+<div class="panel"><div class="kicker"><span class="kicker-n">1</span>Learning objective</div><h2>What makes APIs essential?</h2><p class="lead">An <strong>API (Application Programming Interface)</strong> allows software systems to communicate and exchange data through a defined, predictable set of rules. It specifies how one system can request information or services from another, and how the receiving system should respond.</p><p>APIs are the glue of modern IT. They make it possible to connect otherwise independent systems—for example, linking a CRM to a billing system, retrieving payment information from a financial service, or incorporating a third-party weather forecast into an app.</p><p>The essential benefit is <strong>interoperability</strong>: systems can work together without having to share the same technology or be built as part of the same application. This allows organizations to integrate existing systems, incorporate third-party services, and develop new capabilities more quickly.</p><p>APIs are designed primarily for <strong>computer-to-computer interactions</strong>, whereas web browsers are designed primarily for <strong>human-to-computer interactions</strong>. A browser can also send an API request—as you will do in this lab.</p><div class="goal"><strong>Your objective:</strong> Create and execute an actual commercial API call, then interpret the response.</div></div>
+<div class="panel"><h3>The business scenario</h3><p>Imagine your company is building an application for outdoor activities. Instead of collecting weather information yourself, your app can request it from <a href="https://www.weatherapi.com/" target="_blank" rel="noopener noreferrer">WeatherAPI.com</a>.</p>
+<div class="flow-graphic" role="img" aria-label="Your app sends a request through an API to WeatherAPI's service. The service returns a structured response that your app can use."><div class="flow-box"><strong>Your application</strong><small>Needs a forecast for Atlanta</small></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-box"><strong>API request</strong><small>Location, forecast days, air quality</small></div><div class="flow-arrow" aria-hidden="true">→</div><div class="flow-box"><strong>WeatherAPI</strong><small>Returns weather data as JSON</small></div></div><p class="hint">The response travels back to the application. Your job is to make that request yourself and inspect what comes back.</p>
+</div>
+</div>
+<div class="footer-nav"><span class="page-pos">Mission 1 of 6</span><button class="btn primary" data-next="1">Get an API key <span aria-hidden="true">→</span></button></div>
+</section>
+<!-- PAGE 2 -->
+<section class="page" data-page="1" aria-labelledby="title-1">
+<div class="hero"><div class="eyebrow">Hands-on lab · 02 / 06</div><h1 id="title-1">Get your API key.</h1><p class="hero-sub">The service needs to know who is making each request. Your account is assigned a unique key that identifies your API calls.</p></div>
+<div class="content"><div class="panel"><div class="kicker"><span class="kicker-n">2</span>Get access</div><h2>Create an account, or sign in.</h2>
+<ol class="bullets"><li>Visit WeatherAPI and create a free account (or sign in to an existing account). <strong>Never provide a credit card or payment information when signing up.</strong></li><li>Verify your email if asked, then open the account dashboard.</li><li>Find your <strong>API key</strong> and copy it (scroll down on the main dashboard and look for the API keys section). You will paste it into this exercise in the next mission.</li></ol>
+<div class="callout warning"><strong>Important — never provide a credit card.</strong> You do not need a credit card or other payment information for this exercise. If the sign-up process asks for billing information, <strong>do not enter it</strong>; choose a free option instead. Do not purchase or upgrade a plan.</div>
+<div class="action-row"><a class="btn primary" href="https://www.weatherapi.com/signup" target="_blank" rel="noopener noreferrer">Open WeatherAPI sign-up ↗</a><a class="btn secondary" href="https://www.weatherapi.com/login.aspx" target="_blank" rel="noopener noreferrer">Already have an account? ↗</a></div>
+<p class="hint" style="margin-top:12px">WeatherAPI may offer a time-limited Business trial that transitions to the Free plan. The free access is sufficient for this lab.</p>
+<div class="callout small"><strong>Security:</strong> Treat an API key as a credential. Do not share it in a screenshot, class discussion, or downloaded notes. If you accidentally expose it, regenerate it from your dashboard.</div>
+</div>
+<div class="panel soft"><h3>What is an API key actually doing?</h3><p>It is used for <strong>authentication</strong>—identifying the account making the request. It can also be used to track usage against plan limits. The key is not the weather data; it is what grants access to ask for the weather data.</p></div></div>
+<div class="footer-nav"><button class="btn ghost" data-next="0">← Previous</button><span class="page-pos">Mission 2 of 6</span><button class="btn primary" data-next="2">Build request →</button></div>
+</section>
+<!-- PAGE 3 -->
+<section class="page" data-page="2" aria-labelledby="title-2">
+<div class="hero"><div class="eyebrow">Hands-on lab · 03 / 06</div><h1 id="title-2">Build the request.</h1><p class="hero-sub">Select an endpoint and supply parameters. Watch the URL change—this URL is the complete API call.</p></div>
+<div class="content"><div class="panel"><div class="kicker"><span class="kicker-n">3</span>Configure your call</div><h2>Forecast for Atlanta</h2><p>We are using the <strong>Forecast</strong> endpoint with <strong>JSON</strong> output and <strong>HTTPS</strong> encryption. Change the parameters to see how an API request is assembled.</p>
+<div class="field with-button"><label for="api-key">Your API key</label><div class="field-wrap"><input class="control mono" id="api-key" type="password" placeholder="Paste your private key here" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn secondary small" id="toggle-key" type="button" aria-label="Show API key">Show</button></div><small>Not saved to local storage or included in notes. The URL preview below hides it.</small></div>
+<div class="two-fields"><div class="field"><label for="param-location"><code>q</code> · Location</label><input class="control" id="param-location" value="Atlanta" autocomplete="off"></div><div class="field"><label for="param-days"><code>days</code> · Forecast length</label><select class="control" id="param-days"><option value="1">1 day</option><option value="2" selected>2 days</option><option value="3">3 days</option></select></div></div>
+<div class="two-fields"><div class="field"><label for="param-aqi"><code>aqi</code> · Air quality</label><select class="control" id="param-aqi"><option value="yes">Yes — include AQI</option><option value="no" selected>No</option></select><small>Default: No. Set Yes to include the <code>air_quality</code> object needed for Questions 3–5.</small></div><div class="field"><label for="param-alerts"><code>alerts</code> · Weather alerts</label><select class="control" id="param-alerts"><option value="no">No</option><option value="yes" selected>Yes</option></select></div></div>
+<div class="stacked-head"><h3 style="margin:0">The generated URL</h3><span class="status-chip">GET request · HTTPS · JSON</span></div>
+<div class="code-box mono" id="url-preview" aria-live="polite">https://api.weatherapi.com/v1/forecast.json?key=YOUR_API_KEY&amp;q=Atlanta&amp;days=2&amp;aqi=no&amp;alerts=yes</div>
+<div class="legend" aria-hidden="true"><span class="l-host">Host: who provides the service</span><span class="l-end">Endpoint: which resource</span><span class="l-query">Parameters: what you request</span></div>
+<div id="api-next-hint" class="api-next-hint hidden" role="status"><strong id="api-next-hint-text">Enter your API key and change at least one URL parameter before proceeding.</strong></div><div id="copy-status" class="status" role="status"></div>
+</div>
+<div class="panel"><h3>How to read that URL</h3><p>A <strong>URL (Uniform Resource Locator)</strong> identifies the resource being requested. A question mark (<code>?</code>) starts the parameter list. Each <code>name=value</code> pair supplies an argument, and ampersands (<code>&amp;</code>) separate the pairs.</p>
+<table class="param-table"><thead><tr><th>URL component</th><th>Meaning</th></tr></thead><tbody><tr><td><code>api.weatherapi.com</code></td><td>Host: the company's API service</td></tr><tr><td><code>/v1/forecast.json</code></td><td>Endpoint: forecast data in JSON format</td></tr><tr><td><code>key=…</code></td><td>Your account's API credential</td></tr><tr><td><code>q=Atlanta</code></td><td>Location being requested</td></tr><tr><td><code>days=2</code></td><td>Two days of forecast data</td></tr><tr><td><code>aqi=no</code></td><td>Air-quality information is not included by default; set <code>aqi=yes</code> to request it</td></tr><tr><td><code>alerts=yes</code></td><td>Include weather alerts</td></tr></tbody></table></div></div>
+<div class="footer-nav"><button class="btn ghost" data-next="1">← Previous</button><span class="page-pos">Mission 3 of 6</span><button class="btn primary" id="step3-next" data-next="3">Execute the call →</button></div>
+</section>
+<!-- PAGE 4 -->
+<section class="page" data-page="3" aria-labelledby="title-3">
+<div class="hero"><div class="eyebrow">Hands-on lab · 04 / 06</div><h1 id="title-3">Execute a real API call.</h1><p class="hero-sub">Send your request to WeatherAPI. Observe the response code, response headers, and response body.</p></div>
+<div class="content"><div class="panel"><div class="kicker"><span class="kicker-n">4</span>Send the request</div><h2>Request → response</h2><h3>Option A · Open a live API request</h3><p>Open the request directly from WeatherAPI in a new browser tab. This sends a real HTTPS request to the service and displays its JSON response. You do not need to run the request through this page.</p>
+<div class="action-row"><button class="btn orange" id="open-request" type="button">Open live API request ↗</button></div>
+<div id="run-msg" class="callout small hidden" role="status"></div>
+<div class="callout warning small"><strong>Keep your API key private.</strong> The request URL contains your key. Do not share the URL, post it publicly, or include it in your submission.</div>
+<hr class="separator"><h3>Option B · Official API Explorer</h3><p>Alternatively, open the provider's API Explorer, enter your key, choose <strong>Forecast</strong>, set the parameters to match the request you configured in Step 3, and select <strong>JSON</strong>. Click <strong>Show Response</strong>.</p><div class="action-row"><a class="btn secondary" href="https://www.weatherapi.com/api-explorer" target="_blank" rel="noopener noreferrer">Open WeatherAPI API Explorer ↗</a></div><p class="hint" style="margin-top:12px">The API Explorer also displays the <em>Response Code</em> and <em>Response Headers</em>. Find <em>Response Body</em> and copy only the JSON—not the request URL or API key.</p></div>
+</div>
+<div class="footer-nav"><button class="btn ghost" data-next="2">← Previous</button><span class="page-pos">Mission 4 of 6</span><button class="btn primary" data-next="4">Investigate JSON →</button></div>
+</section>
+<!-- PAGE 5 -->
+<section class="page" data-page="4" aria-labelledby="title-4">
+<div class="hero"><div class="eyebrow">Hands-on lab · 05 / 06</div><h1 id="title-4">Investigate the JSON.</h1><p class="hero-sub">JSON (JavaScript Object Notation) organizes the returned data as nested objects, arrays and name–value pairs.</p></div>
+<div class="content"><div class="panel"><div class="kicker"><span class="kicker-n">5</span>Inspect your response</div><h2>Load real response data</h2><p>After you run the request in Mission 4, copy the complete JSON response from the browser tab or WeatherAPI API Explorer and paste it below. You can also import a saved <code>.json</code> file.</p>
+<div class="field"><label for="json-paste">Response Body (JSON)</label><textarea id="json-paste" class="control mono" rows="7" placeholder="Paste the JSON response from WeatherAPI here…" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+<div class="action-row"><button class="btn primary" id="parse-json" type="button">Load &amp; inspect JSON</button><label class="btn secondary" for="json-file" style="cursor:pointer">Import .json file</label><input id="json-file" type="file" accept="application/json,.json" class="sr-only"><button class="btn ghost" id="clear-json" type="button">Clear JSON</button></div><div id="parse-msg" role="status" class="status"></div>
+<div id="json-details"><div id="json-metrics" class="data-summary hidden"><div class="metric"><strong id="metric-location">—</strong><span>Location</span></div><div class="metric"><strong id="metric-days">—</strong><span>Forecast days</span></div><div class="metric"><strong id="metric-keys">—</strong><span>Unique property names</span></div></div>
+<section class="json-explorer" aria-labelledby="json-explorer-title">
+<h3 id="json-explorer-title">Explore the JSON visually <span class="json-required">Required</span></h3>
+<p class="json-explorer-intro">Load a real WeatherAPI response above to activate this required exploration. Use <strong>Tree view</strong> to expand objects and arrays, filter fields, and inspect individual values. Choose <strong>Formatted JSON</strong> to see the complete response as indented JSON, with property names, text, numbers, and other values highlighted by type. Both views show the same response.</p>
+<div class="json-view-controls" role="group" aria-label="JSON display mode"><button class="json-view-button" id="json-mode-tree" type="button" aria-pressed="true">▾ Tree view</button><button class="json-view-button" id="json-mode-raw" type="button" aria-pressed="false">{ } Show formatted JSON</button></div>
+<div class="json-filter-row"><div class="field"><label for="json-filter-search">Filter by property name or value</label><input class="control" id="json-filter-search" type="search" placeholder="Try snow, pm10, Atlanta…" autocomplete="off"></div><button class="btn secondary small" id="reset-json-filters" type="button">Clear filters</button></div>
+<div class="json-chips" role="group" aria-label="Explore common kinds of fields"><button class="json-filter-chip" type="button" data-json-filter="all" aria-pressed="true">All fields</button><button class="json-filter-chip" type="button" data-json-filter="snow" aria-pressed="false">❄ Snow</button><button class="json-filter-chip" type="button" data-json-filter="air" aria-pressed="false">◌ Air quality</button><button class="json-filter-chip" type="button" data-json-filter="temp" aria-pressed="false">° Temperature</button><button class="json-filter-chip" type="button" data-json-filter="wind" aria-pressed="false">↝ Wind</button></div>
+<div class="json-legend" aria-label="JSON color legend"><span class="json-key"><i aria-hidden="true"></i>Property name</span><span class="json-string"><i aria-hidden="true"></i>String (text)</span><span class="json-number"><i aria-hidden="true"></i>Number</span><span class="json-bool"><i aria-hidden="true"></i>True / false</span><span class="json-structure"><i aria-hidden="true"></i>Object / array</span></div>
+<p class="hint" style="margin:0 0 12px"><strong>Read the structure:</strong> <code>{ }</code> groups named fields into an <strong>object</strong>. <code>[ ]</code> contains an ordered <strong>array</strong>; its first item is <code>[0]</code>. Color distinguishes a field name from the type of value it holds.</p>
+<div class="json-frame"><div class="json-frame-head"><span class="hint" id="json-tree-status" role="status">Select a category or type to explore.</span><div class="json-frame-actions"><button type="button" id="json-expand-all" class="btn secondary small">Expand all</button><button type="button" id="json-collapse-all" class="btn secondary small">Collapse all</button></div></div><div id="json-tree" class="json-tree" aria-label="Expandable JSON response tree"><p class="json-empty">Your visual JSON explorer will appear here when you load a valid forecast response above.</p></div><pre id="json-colored-raw" class="json-raw mono hidden" aria-label="Color-coded original JSON response"></pre></div>
+<div id="json-node-detail" class="json-node-detail" role="status"><strong>Inspect a field</strong><p>Expand a branch, then select a field to learn how to read its JSON path and data type.</p></div>
+</section>
+<div class="json-index-title">Property-name finder <small>· Useful for Question 1</small></div>
+<div class="json-filter-row"><div class="field"><label for="field-search">Find property names containing…</label><input class="control" id="field-search" placeholder="Try: snow, quality, temp, uv" value="" autocomplete="off"></div><button class="btn secondary small" id="toggle-unique-results" type="button" aria-pressed="false" disabled>Show unique names</button></div><p id="search-caption" class="hint"></p><ul id="search-results" class="search-results"></ul>
+<div class="action-row"><button class="btn secondary small" type="button" id="inspect-last">Reveal the last JSON name–value pair</button><button class="btn secondary small" type="button" id="inspect-aqi">Inspect air_quality sub-elements</button></div><div id="inspection-output" class="callout small hidden"></div></div></div>
+<div class="panel"><div class="step-head"><div><div class="kicker"><span class="kicker-n">?</span>Investigation questions</div><h2>Find five answers in the data.</h2></div></div>
+<p>Investigate the following five questions. Use your <strong>actual response</strong> and <a href="https://www.weatherapi.com/docs/air-quality/" target="_blank" rel="noopener noreferrer">WeatherAPI's air-quality documentation</a>, not a made-up example.</p>
+<div class="question"><div class="q-title"><span class="q-num">1</span><span>Identify every <em>unique</em> name–value field containing the word <code>snow</code>.</span></div><p class="q-help">List property names only (not full JSON paths), separated by commas. Extra spaces are fine. The search above can help you find them.</p><div class="q-field"><textarea class="control" id="answer-1" rows="2" placeholder="field_one, field_two, …" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea><div class="feedback" id="feedback-1"></div></div></div>
+<div class="question"><div class="q-title"><span class="q-num">2</span><span>Locate the very last name–value pair in the Response Body.</span></div><p class="q-help">Record both the property name and its value. Scroll to the end of the JSON or use “Reveal the last JSON name–value pair” above after trying yourself.</p><div class="q-field"><input class="control mono" id="answer-2" placeholder="property_name: value"><div class="feedback" id="feedback-2"></div></div></div>
+<div class="question"><div class="q-title"><span class="q-num">3</span><span>Find the <code>air_quality</code> object. What is its third sub-element?</span></div><p class="q-help">Count the fields in the order they appear in your JSON; the first is commonly <code>co</code>.</p><div class="q-field"><input class="control mono" id="answer-3" placeholder="Field name"><div class="feedback" id="feedback-3"></div></div></div>
+<div class="question"><div class="q-title"><span class="q-num">4</span><span>According to the documentation, what does a <code>us-epa-index</code> of <strong>5</strong> indicate?</span></div><p class="q-help"><a href="https://www.weatherapi.com/docs/air-quality/" target="_blank" rel="noopener noreferrer">Open the Air Quality Data reference ↗</a></p><div class="q-field"><input class="control" id="answer-4" placeholder="Air quality category"><div class="feedback" id="feedback-4"></div></div></div>
+<div class="question"><div class="q-title"><span class="q-num">5</span><span>What data type does WeatherAPI document for the <code>pm10</code> field?</span></div><p class="q-help">Hint: Open the <a href="https://www.weatherapi.com/docs/air-quality/" target="_blank" rel="noopener noreferrer">WeatherAPI Air Quality Documentation ↗</a>, scroll to the <strong>Air Quality Data</strong> table, find <code>pm10</code> in the Field column, and read across to the <strong>Data Type</strong> column. Report the provider's documented type—not JSON's general <code>number</code> type.</p><div class="q-field"><input class="control" id="answer-5" placeholder="Data type"><div class="feedback" id="feedback-5"></div></div></div>
+<div class="action-row"><button class="btn orange" type="button" id="check-answers">Check my answers</button></div><div class="status" id="answer-summary" role="status"></div><div id="finish-gate" class="callout small warning" role="status">Required before finishing: load a WeatherAPI forecast response, explore it in the visual JSON viewer, answer all five questions, and check your answers.</div></div></div>
+<div class="footer-nav"><button class="btn ghost" data-next="3">← Previous</button><span class="page-pos">Mission 5 of 6</span><button class="btn primary" data-next="5">Finish →</button></div>
+</section>
+<!-- PAGE 6 -->
+<section class="page" data-page="5" aria-labelledby="title-5">
+<div class="hero"><div class="eyebrow">Hands-on lab · 06 / 06</div><h1 id="title-5">You made the connection.</h1><p class="hero-sub">You have seen what an application sends to an API and how the service returns structured data in response.</p></div>
+<div class="content">
+<div class="panel print-summary"><div class="kicker"><span class="kicker-n">✓</span>Evidence of exercise completion</div><h2>My API investigation</h2><p class="hint screen-only">Your API request and answers to the five JSON questions are recorded below. You may print or download this evidence. Your API key is excluded.</p><div class="for-print"><p>API Interactive Lab · Evidence of exercise completion</p></div>
+<div class="review-list"><div class="review-item"><b>Request</b><span id="review-request">Forecast · Atlanta · 2 days · Air quality off</span></div><div class="review-item"><b>Response status</b><span id="review-status">Not yet recorded</span></div><div class="review-item"><b>Q1 · Snow fields</b><span id="review-1">No answer entered</span></div><div class="review-item"><b>Q2 · Last pair</b><span id="review-2">No answer entered</span></div><div class="review-item"><b>Q3 · Air quality</b><span id="review-3">No answer entered</span></div><div class="review-item"><b>Q4 · EPA index 5</b><span id="review-4">No answer entered</span></div><div class="review-item"><b>Q5 · pm10 type</b><span id="review-5">No answer entered</span></div></div>
+<div class="action-row no-print"><button class="btn secondary" type="button" id="download-notes">Download evidence</button><button class="btn secondary" type="button" id="print-notes">Print evidence</button><button class="btn ghost" type="button" data-next="4">Review my answers</button></div><p class="small-print" style="margin-top:15px">This evidence does not include your API key.</p></div></div>
+<div class="footer-nav no-print"><button class="btn ghost" data-next="4">← Previous</button><span class="page-pos">Mission 6 of 6</span><button class="btn primary" type="button" data-next="0">Return to start ↺</button></div>
+</section>
+</main></div>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const nav = Array.from(document.querySelectorAll('.nav-step'));
+  const complete = [false,false,false,false,false,false];
+  let currentPage = 0;
+  let jsonData = null;
+  let requestOpened = false;
+  let lastPair = null;
+  let checked = false;
+  let explorerUsed = false;
+
+  function hasAllAnswers(){return [1,2,3,4,5].every(i=>$('answer-'+i).value.trim().length>0);}
+  function investigationDone(){return Boolean(jsonData && explorerUsed && checked && hasAllAnswers());}
+  function updateInvestigationGate(){
+    const gate=$('finish-gate');
+    const missing=[];
+    if(!jsonData)missing.push('load a real WeatherAPI forecast response');
+    if(jsonData && !explorerUsed)missing.push('use Tree view, Colorized JSON, or a JSON filter');
+    if(!hasAllAnswers())missing.push('answer all five investigation questions');
+    if(!checked || !hasAllAnswers())missing.push('check your answers');
+    const done=missing.length===0;
+    gate.className='callout small'+(done?'':' warning');
+    gate.textContent=done?'Investigation complete. You can continue to Finish and review your answers.':'Required before finishing: '+missing.join('; ')+'.';
+    complete[4]=done;
+    if(!done)complete[5]=false;
+    updateProgress();
+    return done;
+  }
+  function setExplorerEnabled(enabled){
+    document.querySelectorAll('.json-view-button,.json-filter-chip,#json-filter-search,#reset-json-filters,#json-expand-all,#json-collapse-all,#field-search,#inspect-last,#inspect-aqi')
+      .forEach(el=>el.disabled=!enabled);
+  }
+  function markExplorerUsed(){
+    if(!jsonData)return;
+    explorerUsed=true;
+    updateInvestigationGate();
+  }
+
+  let step3GateAttempted = false;
+  function showPage(index) {
+    let dest = Math.max(0,Math.min(pages.length-1,index));
+    if(dest>=3 && !hasChangedRequestParam()) {
+      step3GateAttempted = true;
+      updateStep3Gate();
+      dest = 2;
+      $('api-next-hint').classList.remove('hidden');
+      $('api-next-hint-text').textContent = 'Change at least one URL parameter above before moving on. The generated request URL must reflect your change.';
+    }
+    if(dest===5 && !updateInvestigationGate()){
+      showPage(4);
+      $('finish-gate').scrollIntoView({block:'center',behavior:'instant'});
+      return;
+    }
+    currentPage = dest;
+    if(dest!==4)complete[dest] = true;
+    updateProgress();
+    pages.forEach((p,i) => {p.classList.toggle('active',i===dest);p.hidden = i!==dest;});
+    nav.forEach((n,i) => {n.classList.toggle('active',i===dest); n.setAttribute('aria-current',i===dest?'step':'false');});
+    if(dest===5) updateReview();
+    window.scrollTo({top:0,behavior:'instant'});
+    const title = $('title-'+dest);
+    if(title) {title.setAttribute('tabindex','-1');title.focus({preventScroll:true});}
+  }
+  function updateProgress(){
+    const n=complete.filter(Boolean).length;
+    $('progress-text').textContent = n+' of 6';
+    $('progress-track').setAttribute('aria-valuenow',String(n));
+    $('progress-fill').style.width=(n/6*100)+'%';
+    nav.forEach((b,i)=> {b.classList.toggle('complete',complete[i]);b.querySelector('.nav-n').textContent=complete[i]?'✓':String(i+1).padStart(2,'0');});
+  }
+  document.querySelectorAll('[data-next],[data-go]').forEach(btn=>btn.addEventListener('click',()=>showPage(Number(btn.dataset.next??btn.dataset.go))));
+  function params(){return {q:$('param-location').value.trim(),days:$('param-days').value,aqi:$('param-aqi').value,alerts:$('param-alerts').value};}
+  const initialRequestParams = {q:'Atlanta',days:'2',aqi:'no',alerts:'yes'};
+  function hasChangedRequestParam(){
+    const current=params();
+    return Object.keys(initialRequestParams).some(key=>current[key]!==initialRequestParams[key]);
+  }
+  function updateStep3Gate(){
+    const changed=hasChangedRequestParam();
+    const next=$('step3-next');
+    if(next) next.setAttribute('aria-description',changed?'At least one URL parameter has been changed.':'Change at least one URL parameter before proceeding.');
+    const hasKey=Boolean($('api-key').value.trim());
+    $('api-next-hint').classList.toggle('hidden',!hasKey&&!step3GateAttempted);
+    if(hasKey||step3GateAttempted){
+      $('api-next-hint-text').textContent=changed
+        ? 'Once the API call URL has been finalized, move to the next step to execute the call.'
+        : 'Change at least one URL parameter above before moving on. The generated URL will update to show your change.';
+    }
+  }
+  function requestUrl(withKey=true){
+    const p=params();const q=new URLSearchParams({key:withKey ? $('api-key').value.trim() : 'YOUR_API_KEY',...p});
+    return 'https://api.weatherapi.com/v1/forecast.json?'+q.toString();
+  }
+  function updatePreview() {
+    const base='https://api.weatherapi.com/v1/forecast.json?key=YOUR_API_KEY&';
+    const p=params();const rest=new URLSearchParams(p).toString();
+    $('url-preview').textContent=base+rest;
+    updateReview();
+    updateStep3Gate();
+  }
+  ['param-location','param-days','param-aqi','param-alerts'].forEach(id=>$(id).addEventListener('input',updatePreview));
+  $('toggle-key').addEventListener('click',()=>{const field=$('api-key');field.type=field.type==='password'?'text':'password';$('toggle-key').textContent=field.type==='password'?'Show':'Hide';$('toggle-key').setAttribute('aria-label',field.type==='password'?'Show API key':'Hide API key');});
+  function updateApiKeyHint(){updateStep3Gate();}
+  $('api-key').addEventListener('input',updateApiKeyHint);
+  updateApiKeyHint();
+  updateStep3Gate();
+  function checkReady(){if(!$('api-key').value.trim()){showPage(2);$('api-key').focus();$('copy-status').textContent='A WeatherAPI key is required to execute this request.';return false;} if(!params().q){showPage(2);$('param-location').focus();return false;}return true;}
+  function runMessage(text,type=''){const el=$('run-msg');el.className='callout small'+(type?' '+type:'');el.textContent=text;}
+  $('open-request').addEventListener('click',()=>{
+    if(!checkReady())return;
+    const link=document.createElement('a');
+    link.href=requestUrl();
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.style.display='none';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    requestOpened=true;
+    updateReview();
+    runMessage('A new tab should display the live JSON response from WeatherAPI. In that tab, copy the complete response (Ctrl+A, then Ctrl+C), return to Mission 5, and paste it into the Response Body box. The request URL contains your private API key; do not share it. If the new tab did not open, allow pop-ups or use Option B: the official API Explorer.');
+  });
+
+  function collect(data,prefix='',out=[]){if(data!==null && typeof data==='object'){
+    if(Array.isArray(data))data.forEach((v,i)=>collect(v,prefix+'['+i+']',out));
+    else for(const [k,v] of Object.entries(data)){const path=prefix?prefix+'.'+k:k;out.push({name:k,path,value:v});collect(v,path,out);}
+  }return out;}
+  function terminalPair(data,prefix=''){
+    let last=null;
+    function walk(value,path,name){if(value!==null && typeof value==='object'){
+      if(Array.isArray(value)){for(let i=0;i<value.length;i++)walk(value[i],path+'['+i+']',name);}
+      else for(const [k,v] of Object.entries(value)){walk(v,path?path+'.'+k:k,k);}
+    }else{last={name,path,value};}}
+    walk(data,prefix,'');return last;
+  }
+  function findObjectByKey(value,target){if(value===null||typeof value!=='object')return null;
+    if(!Array.isArray(value) && Object.prototype.hasOwnProperty.call(value,target)&&value[target]&&typeof value[target]==='object')return value[target];
+    for(const child of Object.values(value)){const found=findObjectByKey(child,target);if(found)return found;}
+    return null;}
+  function safeDisplay(value){return typeof value==='string'?JSON.stringify(value):JSON.stringify(value);}
+
+  // JSON Explorer: the tree and colorized source are two views of the SAME parsed response.
+  let jsonMode='tree';
+  let jsonCategory='all';
+  let chosenJsonPath=null;
+  let jsonIndex=new Map();
+  let jsonRenderTimer=null;
+  const jsonKind=v=>v===null?'null':Array.isArray(v)?'array':typeof v==='object'?'object':typeof v;
+  const jsonComposite=v=>v!==null&&typeof v==='object';
+  const jsonPath=(parent,name,isArray)=>parent+(isArray?'['+name+']':parent?'.'+name:name);
+  function jsonSpan(text,className){const el=document.createElement('span');if(className)el.className=className;el.textContent=text;return el;}
+  function jsonSummaryValue(v){const kind=jsonKind(v);return kind==='array'?'[ '+v.length+' items ]':kind==='object'?'{ '+Object.keys(v).length+' fields }':JSON.stringify(v);}
+  function jsonPreviewValue(v){const printed=JSON.stringify(v);return printed.length>108?printed.slice(0,105)+'…':printed;}
+  function addJsonTokens(target,label,value,kind,compact=false){
+    target.append(jsonSpan(label,'json-key-name'),jsonSpan(': ','json-brace'));
+    if(kind==='object'||kind==='array'){
+      target.append(jsonSpan(jsonSummaryValue(value),'json-brace'),jsonSpan(kind,'json-structure-info'));
+    }else{
+      target.append(jsonSpan(jsonPreviewValue(value),'json-value-'+(kind==='string'?'string':kind==='number'?'number':kind==='boolean'?'boolean':'null')));
+      if(!compact)target.append(jsonSpan(kind,'json-kind'));
+    }
+  }
+  function jsonNodeExplanation(v){switch(jsonKind(v)){
+    case 'object':return 'Object: a wrapper containing named fields (name–value pairs). Expand it to see its sub-elements.';
+    case 'array':return 'Array: an ordered list. The items are located by their numeric position, beginning at [0].';
+    case 'string':return 'String: text enclosed in quotation marks in JSON.';
+    case 'number':return 'Number: a numeric JSON value. JSON does not distinguish integers from floats, although an API may document a field as float.';
+    case 'boolean':return 'Boolean: a logical value, true or false, without quotation marks.';
+    default:return 'Null: a deliberately empty or missing value in JSON.';
+  }}
+  function inspectJsonNode(path){
+    const item=jsonIndex.get(path);if(!item)return;
+    markExplorerUsed();
+    chosenJsonPath=path;
+    const wrap=$('json-node-detail');wrap.textContent='';
+    const head=document.createElement('strong');head.textContent='Selected field';wrap.append(head);
+    const pathEl=document.createElement('code');pathEl.className='detail-path';pathEl.textContent=path;wrap.append(pathEl);
+    const row=document.createElement('div');row.className='detail-row';
+    const type=document.createElement('span');type.className='detail-type';type.textContent='Type: '+jsonKind(item.value);row.append(type);
+    const val=document.createElement('code');val.className='detail-value';val.textContent=jsonComposite(item.value)?jsonSummaryValue(item.value):JSON.stringify(item.value);row.append(val);wrap.append(row);
+    const description=document.createElement('p');description.textContent=jsonNodeExplanation(item.value);wrap.append(description);
+    document.querySelectorAll('.json-node-selected').forEach(el=>el.classList.remove('json-node-selected'));
+    const selected=Array.from($('json-tree').querySelectorAll('[data-select-path]')).find(el=>el.dataset.selectPath===path);
+    if(selected)selected.classList.add('json-node-selected');
+  }
+  function jsonHighlightSource(data){
+    const raw=JSON.stringify(data,null,2);const target=$('json-colored-raw');target.textContent='';
+    const regex=/"(?:\\.|[^"\\])*"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|\b(?:true|false|null)\b|[{}\[\],:]/g;
+    let last=0,match;
+    const f=document.createDocumentFragment();
+    while((match=regex.exec(raw))){
+      if(match.index>last)f.append(document.createTextNode(raw.slice(last,match.index)));
+      const token=match[0];let kind='tok-punct';
+      if(token[0]==='"')kind=/^\s*:/.test(raw.slice(regex.lastIndex))?'tok-key':'tok-string';
+      else if(/^-?\d/.test(token))kind='tok-number';
+      else if(token==='true'||token==='false')kind='tok-boolean';
+      else if(token==='null')kind='tok-null';
+      f.append(jsonSpan(token,kind));last=regex.lastIndex;
+    }
+    if(last<raw.length)f.append(document.createTextNode(raw.slice(last)));
+    target.append(f);
+  }
+  function applyJsonMode(){
+    $('json-mode-tree').setAttribute('aria-pressed',jsonMode==='tree');
+    $('json-mode-raw').setAttribute('aria-pressed',jsonMode==='raw');
+    $('json-tree').classList.toggle('hidden',jsonMode!=='tree');
+    $('json-colored-raw').classList.toggle('hidden',jsonMode!=='raw');
+    $('json-expand-all').disabled=jsonMode!=='tree';$('json-collapse-all').disabled=jsonMode!=='tree';
+    if(jsonMode==='raw')$('json-tree-status').textContent='Full original JSON, color-coded by type. Switch to Tree view to see filtered fields.';
+    else renderJsonTree();
+  }
+  function renderJsonTree(){
+    if(!jsonData)return;
+    const search=$('json-filter-search').value.trim().toLowerCase();
+    const filtered=jsonCategory!=='all'||Boolean(search);
+    const root=$('json-tree');root.textContent='';jsonIndex=new Map();
+    let hits=0,shown=0;
+    function categoryMatch(key,path){
+      const k=String(key).toLowerCase();
+      if(jsonCategory==='all')return true;
+      if(jsonCategory==='snow')return k.includes('snow');
+      if(jsonCategory==='air')return /(^|\.)air_quality(?=\.|\[|$)/.test(path);
+      if(jsonCategory==='temp')return /temp|feelslike|windchill|heatindex/.test(k);
+      return /wind|gust/.test(k);
+    }
+    function renderNode(value,key,path,depth,inheritedMatch=false){
+      const type=jsonKind(value);const isGroup=jsonComposite(value);
+      const hasName=typeof key==='string';
+      const valueMatches=!isGroup&&String(value).toLowerCase().includes(search);
+      const termMatch=!search||String(key).toLowerCase().includes(search)||valueMatches;
+      const direct=filtered&&categoryMatch(key,path)&&termMatch;
+      // When a parent object matches the filter (for example air_quality),
+      // retain its descendants so the learner can expand it and inspect its fields.
+      const keepDescendants=inheritedMatch||direct;
+      const items=isGroup?(Array.isArray(value)?value.map((v,i)=>[i,v]):Object.entries(value)):[];
+      const renderedChildren=[];
+      let descendants=0;
+      for(const [childKey,childValue] of items){
+        const childPath=jsonPath(path,childKey,Array.isArray(value));
+        const child=renderNode(childValue,Array.isArray(value)?'['+childKey+']':childKey,childPath,depth+1,keepDescendants);
+        if(child){renderedChildren.push(child.element);descendants+=child.matchCount;}
+      }
+      if(filtered && !direct && !inheritedMatch && !renderedChildren.length)return null;
+      if(direct)hits++;
+      shown++;
+      jsonIndex.set(path,{value,name:key});
+      if(isGroup){
+        const detail=document.createElement('details');detail.className='json-branch';
+        detail.open=filtered || depth===0 && (key==='location'||key==='current');
+        const summary=document.createElement('summary');summary.className='mono';summary.dataset.selectPath=path;
+        if(direct)summary.classList.add('json-matched');
+        addJsonTokens(summary,String(key),value,type,true);
+        detail.append(summary);
+        const childWrap=document.createElement('div');childWrap.className='json-children';
+        for(const el of renderedChildren)childWrap.append(el);
+        detail.append(childWrap);
+        return {element:detail,matchCount:(direct?1:0)+descendants};
+      }
+      const line=document.createElement('div');line.className='json-leaf';
+      const btn=document.createElement('button');btn.type='button';btn.className='json-node-pick mono';btn.dataset.selectPath=path;
+      if(direct)btn.classList.add('json-matched');
+      addJsonTokens(btn,String(key),value,type);line.append(btn);
+      return {element:line,matchCount:direct?1:0};
+    }
+    const f=document.createDocumentFragment();
+    for(const [name,val] of Object.entries(jsonData)){
+      const node=renderNode(val,name,name,0);if(node)f.append(node.element);
+    }
+    if(!shown){const empty=document.createElement('p');empty.className='json-empty';empty.textContent='No matching fields. Try another search term or clear the filters.';f.append(empty);}
+    root.append(f);
+    if(jsonMode==='tree')$('json-tree-status').textContent=filtered?hits+' matching entr'+(hits===1?'y':'ies')+' · showing parent branches for context':shown+' JSON entries · open a group to explore its fields';
+    if(chosenJsonPath){
+      if(jsonIndex.has(chosenJsonPath))inspectJsonNode(chosenJsonPath);
+      else{$('json-node-detail').textContent='Select a visible field to inspect its type, value and full JSON path.';chosenJsonPath=null;}
+    }
+  }
+  $('json-tree').addEventListener('click',e=>{
+    const el=e.target.closest('[data-select-path]');if(el)inspectJsonNode(el.dataset.selectPath);
+  });
+  $('json-mode-tree').addEventListener('click',()=>{markExplorerUsed();jsonMode='tree';applyJsonMode();});
+  $('json-mode-raw').addEventListener('click',()=>{markExplorerUsed();jsonMode='raw';applyJsonMode();});
+  document.querySelectorAll('[data-json-filter]').forEach(button=>button.addEventListener('click',()=>{
+    markExplorerUsed();
+    jsonCategory=button.dataset.jsonFilter;
+    document.querySelectorAll('[data-json-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.jsonFilter===jsonCategory)));
+    jsonMode='tree';applyJsonMode();
+  }));
+  $('json-filter-search').addEventListener('input',()=>{
+    markExplorerUsed();
+    clearTimeout(jsonRenderTimer);jsonRenderTimer=setTimeout(()=>{jsonMode='tree';applyJsonMode();},120);
+  });
+  $('reset-json-filters').addEventListener('click',()=>{
+    jsonCategory='all';$('json-filter-search').value='';chosenJsonPath=null;
+    document.querySelectorAll('[data-json-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.jsonFilter==='all')));
+    jsonMode='tree';applyJsonMode();
+    $('json-node-detail').textContent='Select a field in the tree to inspect its path and value.';
+  });
+  $('json-expand-all').addEventListener('click',()=>{markExplorerUsed();$('json-tree').querySelectorAll('details').forEach(el=>el.open=true);});
+  $('json-collapse-all').addEventListener('click',()=>{markExplorerUsed();$('json-tree').querySelectorAll('details').forEach(el=>el.open=false);});
+  function refreshJsonExplorer(){chosenJsonPath=null;jsonMode='tree';jsonCategory='all';$('json-filter-search').value='';
+    document.querySelectorAll('[data-json-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.jsonFilter==='all')));
+    $('json-node-detail').textContent='Expand a branch, then select a field to inspect its name, path, value, and type.';
+    jsonHighlightSource(jsonData);applyJsonMode();
+  }
+
+  function loadJson(data,msg='Valid JSON loaded.'){
+    if(!data || typeof data!=='object' || Array.isArray(data)){$('parse-msg').textContent='A WeatherAPI response should be a JSON object with location/current/forecast fields.';return;}
+    if(data.error){$('parse-msg').textContent='This is an API error object. Check your request and load a successful response.';return;}
+    if(!data.location || !data.forecast || !data.current){$('parse-msg').textContent='Valid JSON, but not a complete WeatherAPI forecast response. Confirm you selected Forecast with JSON output.';return;}
+    jsonData=data;lastPair=terminalPair(data);checked=false;explorerUsed=false;uniqueSearchResults=false;$('field-search').value='';$('toggle-unique-results').textContent='Show unique names';$('toggle-unique-results').setAttribute('aria-pressed','false');
+    $('parse-msg').textContent=msg;
+    $('json-metrics').classList.remove('hidden');
+    setExplorerEnabled(true);
+    const properties=collect(data);
+    $('metric-location').textContent=data.location.name||'Unknown';
+    $('metric-days').textContent=Array.isArray(data.forecast.forecastday)?String(data.forecast.forecastday.length):'—';
+    $('metric-keys').textContent=String(new Set(properties.map(x=>x.name)).size);
+    $('inspection-output').classList.add('hidden');
+    refreshJsonExplorer();
+    searchFields();
+    updateReview();
+    for(let i=1;i<=5;i++){$('feedback-'+i).textContent='';$('feedback-'+i).className='feedback';}
+    $('answer-summary').textContent='';
+    updateInvestigationGate();
+  }
+  const parseButton=$('parse-json');
+  function updateParseButtonAttention(){parseButton.classList.toggle('needs-load',Boolean($('json-paste').value.trim()));}
+  parseButton.addEventListener('click',()=>{parseButton.classList.remove('needs-load');const raw=$('json-paste').value.trim();if(!raw){$('parse-msg').textContent='Paste a WeatherAPI JSON response above, then select Load & inspect JSON.';$('json-paste').focus();return;}try{loadJson(JSON.parse(raw),'Valid WeatherAPI response loaded.');}catch(e){$('parse-msg').textContent='JSON parsing error: '+String(e.message||e)+'. Check that you copied the complete response, including the opening and closing braces.';}});
+  $('json-paste').addEventListener('input',()=>{if($('parse-msg').textContent)$('parse-msg').textContent='';updateParseButtonAttention();});
+  $('json-file').addEventListener('change',async(e)=>{const file=e.target.files?.[0];if(!file)return; if(file.size>12*1024*1024){$('parse-msg').textContent='File is too large (12 MB limit).';return;}try{const text=await file.text();const data=JSON.parse(text);$('json-paste').value=text;loadJson(data,'Imported '+file.name+'.');}catch(err){$('parse-msg').textContent='Could not import JSON: '+String(err.message||err);}finally{e.target.value='';}});
+  $('clear-json').addEventListener('click',()=>{
+    jsonData=null;lastPair=null;checked=false;explorerUsed=false;
+    $('json-paste').value='';updateParseButtonAttention();$('json-metrics').classList.add('hidden');
+    $('json-tree').innerHTML='<p class="json-empty">Your visual JSON explorer will appear here when you load a valid forecast response above.</p>';
+    $('json-colored-raw').textContent='';$('json-tree-status').textContent='Load a forecast response to begin exploring.';
+    $('json-node-detail').textContent='Load JSON, then select a field to inspect its path, value, and type.';
+    chosenJsonPath=null;jsonMode='tree';applyJsonMode();setExplorerEnabled(false);
+    $('field-search').value='';uniqueSearchResults=false;$('toggle-unique-results').disabled=true;$('toggle-unique-results').textContent='Show unique names';$('toggle-unique-results').setAttribute('aria-pressed','false');$('search-results').textContent='';$('search-caption').textContent='';
+    $('parse-msg').textContent='';updateReview();updateInvestigationGate();
+  });
+  let uniqueSearchResults=false;
+  function searchFields(){const ul=$('search-results');ul.textContent='';const toggle=$('toggle-unique-results');
+    if(!jsonData){toggle.disabled=true;$('search-caption').textContent='Load JSON to search its property names.';return;}
+    const search=$('field-search').value.trim().toLowerCase();
+    if(!search){toggle.disabled=true;uniqueSearchResults=false;toggle.setAttribute('aria-pressed','false');toggle.textContent='Show unique names';$('search-caption').textContent='Type a word to inspect matching JSON field names and paths.';return;}
+    const found=collect(jsonData).filter(item=>item.name.toLowerCase().includes(search));
+    const counts=new Map();for(const item of found)counts.set(item.name,(counts.get(item.name)||0)+1);
+    const unique=[...counts.keys()].sort((a,b)=>a.localeCompare(b));
+    toggle.disabled=unique.length===0;toggle.textContent=uniqueSearchResults?'Show all occurrences':'Show unique names';toggle.setAttribute('aria-pressed',String(uniqueSearchResults));
+    if(uniqueSearchResults){
+      $('search-caption').textContent=found.length+' matching occurrences reduced to '+unique.length+' unique property name'+(unique.length===1?'':'s')+'.';
+      for(const nameText of unique){const li=document.createElement('li');const name=document.createElement('em');name.textContent=nameText;const count=document.createElement('span');count.style.cssText='color:#718188;margin-left:8px;font-family:Arial,Helvetica,sans-serif;font-size:.75rem';count.textContent='× '+counts.get(nameText);li.append(name,count);ul.appendChild(li);}
+    }else{
+      $('search-caption').textContent=found.length+' matching occurrence'+(found.length===1?'':'s')+' · '+unique.length+' unique field name(s). Showing up to 70.';
+      for(const item of found.slice(0,70)){const li=document.createElement('li');const name=document.createElement('em');name.textContent=item.name;li.append(name,document.createTextNode(' · '+item.path));ul.appendChild(li);}
+    }
+  }
+  $('field-search').addEventListener('input',searchFields);
+  $('toggle-unique-results').addEventListener('click',()=>{uniqueSearchResults=!uniqueSearchResults;searchFields();});
+  function showInspection(title,rows){const el=$('inspection-output');el.classList.remove('hidden');el.textContent='';const head=document.createElement('strong');head.textContent=title;el.append(head);for(const row of rows){const div=document.createElement('div');div.className='mono';div.style.cssText='margin-top:6px;overflow-wrap:anywhere';div.textContent=row;el.append(div);}}
+  $('inspect-last').addEventListener('click',()=>{if(!jsonData||!lastPair)return;showInspection('Last name–value pair (based on the JSON object order):',[lastPair.path+' = '+safeDisplay(lastPair.value)]);});
+  $('inspect-aqi').addEventListener('click',()=>{if(!jsonData)return;const aq=findObjectByKey(jsonData,'air_quality');if(!aq){showInspection('Air-quality data',['No air_quality object found. Did you set aqi=yes?']);return;}showInspection('air_quality (field order in this response)',Object.entries(aq).map(([k,v],i)=>(i+1)+'. '+k+' = '+safeDisplay(v)));});
+  function norm(s){return String(s??'').trim().toLowerCase().replace(/[“”"']/g,'').replace(/\s+/g,' ');}
+  function normFieldName(s){return String(s??'').toLowerCase().replace(/\s+/g,'').replace(/^[`'"]+|[`'"]+$/g,'');}
+  function checkAnswer(i,pass,msg){const f=$('feedback-'+i);f.textContent=msg;f.className='feedback '+(pass?'good':'wrong');return pass;}
+  $('check-answers').addEventListener('click',()=>{
+    let total=0;const answers=Array.from({length:5},(_,i)=>$('answer-'+(i+1)).value.trim());
+    if(!jsonData){$('answer-summary').textContent='Load your real WeatherAPI forecast JSON before checking the data-dependent questions (1–3).';}
+    if(jsonData){const snow=[...new Set(collect(jsonData).filter(x=>x.name.toLowerCase().includes('snow')).map(x=>normFieldName(x.name)))].sort();
+      const input=[...new Set(answers[0].split(/[,\n;]+/).map(part=>normFieldName(part).replace(/[×x]\s*\d+$/i,'')).filter(Boolean))].sort();
+      const ok=snow.length>0&&input.join('|')===snow.join('|');
+      const missing=snow.filter(name=>!input.includes(name));
+      const extra=input.filter(name=>!snow.includes(name));
+      const snowFeedback=ok
+        ? 'Correct: '+snow.length+' unique snow-related fields.'
+        : [missing.length?'Missing field name(s): '+missing.join(', ')+'.':'',extra.length?'These are not matching field names in your response: '+extra.join(', ')+'.':'','Enter property names only (not full JSON paths). Extra spaces are ignored. You may paste the Unique names list directly; occurrence counts such as × 25 are ignored. The expected list is derived from the response you loaded.'].filter(Boolean).join(' ');
+      total+=+checkAnswer(1,ok,snowFeedback);
+      const ok2=lastPair&&norm(answers[1]).includes(norm(lastPair.name))&&norm(answers[1]).includes(norm(String(lastPair.value)));
+      total+=+checkAnswer(2,ok2,ok2?'Correct: you recorded the last property and value.':'Check the final name and its value at the end of the Response Body.');
+      const aqi=findObjectByKey(jsonData,'air_quality');const third=aqi?Object.keys(aqi)[2]:null;
+      total+=+checkAnswer(3,Boolean(third&&norm(answers[2])===norm(third)),third?(norm(answers[2])===norm(third)?'Correct: '+third+'.':'Count the fields in the air_quality object in the order shown.'):'No air_quality object found. Re-run the API with aqi=yes.');
+    }else{[1,2,3].forEach(i=>checkAnswer(i,false,'Load a real forecast response before checking this answer.'));}
+    const ok4=norm(answers[3]).replace(/[-_]/g,' ').includes('very unhealthy');total+=+checkAnswer(4,ok4,ok4?'Correct: US EPA index 5 = Very Unhealthy.':'Consult the Air Quality Data documentation for the US EPA index scale.');
+    const ok5=['float','floating point','floating-point','float number'].includes(norm(answers[4]));total+=+checkAnswer(5,ok5,ok5?'Correct: WeatherAPI documents pm10 as float. JSON itself calls numeric values “number.”':'Check the pm10 row in the provider documentation; this asks for its declared field type.');
+    checked=true;updateInvestigationGate();$('answer-summary').textContent=jsonData?total+' of 5 answers matched. You can revise and check again.':'The two documentation questions were checked. Load JSON to check the other three.';
+    if(jsonData&&total===5)updateReview();
+  });
+  function updateReview(){if(!$('review-request'))return;const p=params();$('review-request').textContent='GET · /v1/forecast.json · '+(p.q||'No location')+' · '+p.days+' day(s) · aqi='+p.aqi+' · alerts='+p.alerts;
+    $('review-status').textContent=jsonData?'Valid forecast JSON loaded':requestOpened?'Live request opened in browser (response code not captured)':'Not yet captured';
+    for(let i=1;i<=5;i++){$('review-'+i).textContent=$('answer-'+i).value.trim()||'No answer entered';}
+  }
+  for(let i=1;i<=5;i++)$('answer-'+i).addEventListener('input',()=>{checked=false;updateReview();updateInvestigationGate();});
+  function studyText(){updateReview();return [
+    'API INTERACTIVE LAB',
+    'Personal study notes',
+    '',
+    'Request: '+$('review-request').textContent,
+    'Response: '+$('review-status').textContent,
+    '',
+    '1. Unique snow-related fields: '+$('review-1').textContent,
+    '2. Last name-value pair: '+$('review-2').textContent,
+    '3. Third air_quality sub-element: '+$('review-3').textContent,
+    '4. US EPA index 5 indicates: '+$('review-4').textContent,
+    '5. pm10 documentation data type: '+$('review-5').textContent,
+    '',
+    'Exercise complete: review your answers above.',
+    'API key intentionally omitted.'
+  ].join('\n');}
+  $('download-notes').addEventListener('click',()=>{const blob=new Blob([studyText()],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='API_study_notes.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);});
+  $('print-notes').addEventListener('click',()=>{updateReview();window.print();});
+  setExplorerEnabled(false);updateInvestigationGate();updatePreview();showPage(0);
+})();
+</script>
+</body>
+</html>
